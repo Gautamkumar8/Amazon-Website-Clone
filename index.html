@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon.in Clone - Pure HTML5 & CSS3</title>
+    <!-- Font Awesome for Star & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+    <!-- PURE CSS RADIO INPUTS FOR CATEGORY FILTERING (NO JAVASCRIPT) -->
+    <input type="radio" name="category-filter" id="filter-all" class="state-toggle" checked>
+    <input type="radio" name="category-filter" id="filter-electronics" class="state-toggle">
+    <input type="radio" name="category-filter" id="filter-fashion" class="state-toggle">
+    <input type="radio" name="category-filter" id="filter-home" class="state-toggle">
+    <input type="radio" name="category-filter" id="filter-books" class="state-toggle">
+    <input type="radio" name="category-filter" id="filter-deals" class="state-toggle">
+
+    <!-- PURE CSS RADIO INPUTS FOR HERO SLIDE SWITCHING & INTERACTIVE PANELS -->
+    <input type="radio" name="hero-slide" id="hero-slide-1" class="state-toggle" checked>
+    <input type="radio" name="hero-slide" id="hero-slide-2" class="state-toggle">
+    <input type="radio" name="hero-slide" id="hero-slide-3" class="state-toggle">
+    <input type="checkbox" id="toggle-location-bar" class="state-toggle">
+    <input type="checkbox" id="toggle-review-submitted" class="state-toggle">
+    <input type="checkbox" id="toggle-order-placed" class="state-toggle">
+
+    <!-- ======================================================================
+         HEADER & TWO-TIER NAVIGATION BAR
+         ====================================================================== -->
+    <header class="site-header">
+        <nav class="navbar-main">
+            <!-- Left: Brand Logo & Delivery Address -->
+            <div class="nav-left">
+                <label for="filter-all" class="nav-box brand-logo">
+                    amazon<span>.in</span>
+                </label>
+
+                <div class="nav-box location-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <span class="nav-line-1">Delivering to Bhopal 462001</span>
+                        <label for="toggle-location-bar" class="nav-line-2 location-trigger">
+                            Update location <i class="fa-solid fa-chevron-down location-chevron"></i>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle: Structured Search Bar -->
+            <form action="#products-section" class="search-bar">
+                <select aria-label="Search Category" class="search-category">
+                    <option>All Categories</option>
+                    <option>Electronics</option>
+                    <option>Fashion</option>
+                    <option>Home &amp; Kitchen</option>
+                    <option>Books</option>
+                </select>
+                <input type="text" placeholder="Search Amazon.in for headphones, laptops, sneakers, books..." class="search-input">
+                <a href="#products-section" aria-label="Search" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </a>
+            </form>
+
+            <!-- Right: Account, Returns, Shopping Cart -->
+            <div class="nav-right">
+                <a href="#reviews-section" class="nav-box">
+                    <span class="nav-line-1">Hello, sign in</span>
+                    <span class="nav-line-2">Account &amp; Lists <i class="fa-solid fa-caret-down"></i></span>
+                </a>
+
+                <a href="#cart-drawer" class="nav-box hide-mobile">
+                    <span class="nav-line-1">Returns</span>
+                    <span class="nav-line-2">&amp; Orders</span>
+                </a>
+
+                <a href="#cart-drawer" class="nav-box cart-link">
+                    <div class="cart-icon-wrap">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count">3</span>
+                    </div>
+                    <span class="cart-text">Cart</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Sub-Navbar with Pure CSS Category Filter Labels -->
+        <div class="navbar-sub">
+            <label for="filter-all" class="sub-link"><i class="fa-solid fa-bars"></i> <strong>All</strong></label>
+            <label for="filter-electronics" class="sub-link">Electronics</label>
+            <label for="filter-fashion" class="sub-link">Fashion</label>
+            <label for="filter-home" class="sub-link">Home &amp; Kitchen</label>
+            <label for="filter-books" class="sub-link">Books</label>
+            <label for="filter-deals" class="sub-link highlight">Today's Deals</label>
+            <a href="#reviews-section" class="sub-link">Customer Reviews</a>
+            <a href="#footer-section" class="sub-link hide-mobile">Customer Service</a>
+        </div>
+
+        <!-- Pure CSS Interactive Location & Pincode Drawer Bar -->
+        <div class="css-drawer-bar">
+            <div class="location-drawer-inner">
+                <div class="location-drawer-cities">
+                    <strong>Choose your delivery location:</strong>
+                    <label for="toggle-location-bar" class="city-chip">Bhopal 462001</label>
+                    <label for="toggle-location-bar" class="city-chip">Bengaluru 560001</label>
+                    <label for="toggle-location-bar" class="city-chip">Mumbai 400001</label>
+                    <label for="toggle-location-bar" class="city-chip">New Delhi 110001</label>
+                </div>
+                <label for="toggle-location-bar" class="location-done-btn">
+                    Done <i class="fa-solid fa-xmark"></i>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         MAIN STOREFRONT CONTENT
+         ====================================================================== -->
+    <main class="main-container">
+
+        <!-- HERO PROMOTIONAL BANNER WITH MULTI-SLIDE SWITCHER -->
+        <section class="hero-banner">
+            <!-- Slide 1 -->
+            <div class="hero-content hero-slide-content hero-slide-1">
+                <div class="hero-text">
+                    <span class="hero-badge">Great Indian Festival</span>
+                    <h1 class="hero-title">Up to 60% Off on Top Electronics &amp; Lifestyle</h1>
+                    <p class="hero-subtitle">Explore curated headphones, laptops, running footwear, and smart home essentials with fast Prime delivery.</p>
+                    <a href="#products-section" class="hero-cta">Shop Featured Deals</a>
+                </div>
+
+                <div class="hero-showcase">
+                    <div class="hero-card-img">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="Sony Wireless Headphones">
+                    </div>
+                    <div class="hero-card-img">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Nike Running Sneakers">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-content hero-slide-content hero-slide-2">
+                <div class="hero-text">
+                    <span class="hero-badge">Work &amp; Study Upgrade</span>
+                    <h1 class="hero-title">Ultra-Thin Laptops, Smartwatches &amp; Audio</h1>
+                    <p class="hero-subtitle">Save up to 42% on MacBook Air, Galaxy Watch 6 Classic, and portable Bluetooth speakers.</p>
+                    <label for="filter-electronics" class="hero-cta hero-cta-label">Explore Electronics</label>
+                </div>
+
+                <div class="hero-showcase">
+                    <div class="hero-card-img">
+                        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=500&q=80" alt="MacBook Air">
+                    </div>
+                    <div class="hero-card-img">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80" alt="Smartwatch">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-content hero-slide-content hero-slide-3">
+                <div class="hero-text">
+                    <span class="hero-badge">Home &amp; Bestsellers</span>
+                    <h1 class="hero-title">Brew Cafe Espresso &amp; Read Top Bestsellers</h1>
+                    <p class="hero-subtitle">Upgrade your morning routine with De'Longhi coffee makers and chart-topping self-growth books.</p>
+                    <label for="filter-home" class="hero-cta hero-cta-label">Shop Home &amp; Kitchen</label>
+                </div>
+
+                <div class="hero-showcase">
+                    <div class="hero-card-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzFCW70gMt0LagB-Ezz5Ue8LQflJ4BYo3Ouj8BYGjz6g&s=10" alt="Coffee Maker">
+                    </div>
+                    <div class="hero-card-img">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=500&q=80" alt="Atomic Habits">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide Indicator Dots -->
+            <div class="hero-dots" aria-label="Hero Banner Slides">
+                <label for="hero-slide-1" class="hero-dot" title="Slide 1"></label>
+                <label for="hero-slide-2" class="hero-dot" title="Slide 2"></label>
+                <label for="hero-slide-3" class="hero-dot" title="Slide 3"></label>
+            </div>
+        </section>
+
+        <!-- OVERLAPPING 4-COLUMN CATEGORY SHOWCASE CARDS -->
+        <section class="category-section">
+            <!-- Category Card 1: Electronics -->
+            <div class="category-box">
+                <div>
+                    <h2>Up to 60% off | Electronics</h2>
+                    <div class="category-subgrid">
+                        <label for="filter-electronics" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://www.skullcandy.eu/cdn/shop/files/26B_Crusher_1080_ANC_Crusher_720_Web_Assets_PLP_Collection_Tile_341x257px_CrusherFam_Launch.jpg?format=pjpg&v=1784164645&width=1500" alt="Headphones">
+                            </div>
+                            <span>Headphones</span>
+                        </label>
+                        <label for="filter-electronics" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4uCTz0TQpaLLRHyc50BCuaEVNnp14Qo-iF5VJ5NG9mW0iLV2Elwvaoeg&s=10" alt="Smartwatches">
+                            </div>
+                            <span>Smartwatches</span>
+                        </label>
+                        <label for="filter-electronics" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://razacomputers.in/_next/image?url=https%3A%2F%2Fcms.razacomputers.in%2Fwp-content%2Fuploads%2F2026%2F02%2Fapple-MacBook-Air-M1-Laptop-2.jpg&w=3840&q=75" alt="Laptops">
+                            </div>
+                            <span>Laptops</span>
+                        </label>
+                        <label for="filter-electronics" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtvCvBusPuN_s14dv3H8gwv-jH1YTMG1LpIbgemOkWMsEkZApHOEjDXsM&s=10" alt="Bluetooth Speakers">
+                            </div>
+                            <span>Speakers</span>
+                        </label>
+                    </div>
+                </div>
+                <label for="filter-electronics" class="category-more">See all electronics offers</label>
+            </div>
+
+            <!-- Category Card 2: Home & Kitchen -->
+            <div class="category-box">
+                <div>
+                    <h2>Revamp your home in style</h2>
+                    <div class="category-subgrid">
+                        <label for="filter-home" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzFCW70gMt0LagB-Ezz5Ue8LQflJ4BYo3Ouj8BYGjz6g&s=10" alt="Coffee Makers">
+                            </div>
+                            <span>Coffee Makers</span>
+                        </label>
+                        <label for="filter-home" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-OLiI1B0Yvz1Ut-fOQmiE770DWBYrJwZjGzWreAv73g&s=10" alt="Smart Lighting">
+                            </div>
+                            <span>Smart Lighting</span>
+                        </label>
+                        <label for="filter-home" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH4IDRAHKkce5fqqoq_-GGlHmO7qr0gdxW3ebxZyr2wo0Z2EQZYxQ3eJE&s=10" alt="Air Purifiers">
+                            </div>
+                            <span>Air Purifiers</span>
+                        </label>
+                        <label for="filter-home" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://cld.accentuate.io/564267286696/1762284660470/Untitled-1---03-11-2025-14-40-57.png?v=1762284660470&options=w_870,h_700" alt="Cookware Sets">
+                            </div>
+                            <span>Cookware Sets</span>
+                        </label>
+                    </div>
+                </div>
+                <label for="filter-home" class="category-more">Explore home essentials</label>
+            </div>
+
+            <!-- Category Card 3: Fashion -->
+            <div class="category-box">
+                <div>
+                    <h2>Styles for Men &amp; Women</h2>
+                    <div class="category-subgrid">
+                        <label for="filter-fashion" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Running Shoes">
+                            </div>
+                            <span>Running Shoes</span>
+                        </label>
+                        <label for="filter-fashion" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=400&q=80" alt="Casual Jackets">
+                            </div>
+                            <span>Casual Jackets</span>
+                        </label>
+                        <label for="filter-fashion" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=80" alt="Laptop Backpacks">
+                            </div>
+                            <span>Backpacks</span>
+                        </label>
+                        <label for="filter-fashion" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=400&q=80" alt="Analog Watches">
+                            </div>
+                            <span>Watches</span>
+                        </label>
+                    </div>
+                </div>
+                <label for="filter-fashion" class="category-more">See all fashion trends</label>
+            </div>
+
+            <!-- Category Card 4: Bestselling Books -->
+            <div class="category-box">
+                <div>
+                    <h2>Bestselling Books &amp; Reads</h2>
+                    <div class="category-subgrid">
+                        <label for="filter-books" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80" alt="Atomic Habits">
+                            </div>
+                            <span>Self-Help</span>
+                        </label>
+                        <label for="filter-books" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Finance Books">
+                            </div>
+                            <span>Personal Finance</span>
+                        </label>
+                        <label for="filter-books" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80" alt="Fiction Novels">
+                            </div>
+                            <span>Bestsellers</span>
+                        </label>
+                        <label for="filter-books" class="cat-tile">
+                            <div class="cat-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=80" alt="Study Guides">
+                            </div>
+                            <span>Academic</span>
+                        </label>
+                    </div>
+                </div>
+                <label for="filter-books" class="category-more">Browse bookstore</label>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             PRODUCT CATALOG SECTION WITH PURE CSS FILTERING & HOVER EFFECTS
+             ================================================================== -->
+        <section id="products-section" class="products-wrapper">
+            <div class="products-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <h2>Featured Products &amp; Today's Deals</h2>
+                        <p>Hover over any product to zoom &amp; inspect, or click to view verified customer ratings &amp; reviews</p>
+                    </div>
+
+                    <!-- Pure CSS Filter Pills -->
+                    <div class="filter-pills">
+                        <label for="filter-all" class="filter-pill">All Products (8)</label>
+                        <label for="filter-electronics" class="filter-pill">Electronics</label>
+                        <label for="filter-fashion" class="filter-pill">Fashion</label>
+                        <label for="filter-home" class="filter-pill">Home &amp; Kitchen</label>
+                        <label for="filter-books" class="filter-pill">Books</label>
+                        <label for="filter-deals" class="filter-pill">Limited Deals</label>
+                    </div>
+                </div>
+
+                <!-- 8-Product Responsive Grid -->
+                <div class="product-grid">
+
+                    <!-- PRODUCT 1: Sony WH-1000XM5 -->
+                    <article class="product-card" data-category="electronics" data-deal="true">
+                        <div>
+                            <div class="product-img-box">
+                                <span class="deal-badge">Limited time deal</span>
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Sony WH-1000XM5 Headphones">
+                                <a href="#modal-product-1" class="hover-quick-btn"><i class="fa-regular fa-eye"></i> Quick View &amp; Reviews</a>
+                            </div>
+                            <span class="product-brand">Sony &bull; Electronics</span>
+                            <a href="#modal-product-1" class="product-title">Sony WH-1000XM5 Wireless Noise Cancelling Headphones with 30 Hours Battery</a>
+                            <div class="rating-row">
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                <span class="rating-score">4.8</span>
+                                <a href="#modal-product-1" class="review-count">(4,320 reviews)</a>
+                            </div>
+                            <div class="price-row">
+                                <span class="discount-tag">-29%</span>
+                                <span class="current-price"><sup>₹</sup>24,990</span>
+                            </div>
+                            <p class="mrp-text">M.R.P.: <span>₹34,990</span></p>
+                            <p class="prime-row"><span class="prime-badge">✓prime</span> FREE Tomorrow</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#cart-drawer" class="btn-cart">Add to Cart</a>
+                            <input type="checkbox" id="wish-1" class="wishlist-check">
+                            <label for="wish-1" title="Save to Wishlist" class="wishlist-btn"><i class="fa-regular fa-heart"></i></label>
+                            <a href="#modal-product-1" title="Customer Reviews" class="btn-review-icon"><i class="fa-regular fa-comment-dots"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCT 2: Apple MacBook Air M2 -->
+                    <article class="product-card" data-category="electronics" data-deal="false">
+                        <div>
+                            <div class="product-img-box">
+                                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80" alt="Apple MacBook Air M2">
+                                <a href="#modal-product-2" class="hover-quick-btn"><i class="fa-regular fa-eye"></i> Quick View &amp; Reviews</a>
+                            </div>
+                            <span class="product-brand">Apple &bull; Electronics</span>
+                            <a href="#modal-product-2" class="product-title">Apple MacBook Air M2 Chip (13.6-inch, 8GB RAM, 256GB SSD Storage) - Midnight</a>
+                            <div class="rating-row">
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                <span class="rating-score">4.9</span>
+                                <a href="#modal-product-2" class="review-count">(2,890 reviews)</a>
+                            </div>
+                            <div class="price-row">
+                                <span class="discount-tag">-10%</span>
+                                <span class="current-price"><sup>₹</sup>89,900</span>
+                            </div>
+                            <p class="mrp-text">M.R.P.: <span>₹99,900</span></p>
+                            <p class="prime-row"><span class="prime-badge">✓prime</span> FREE Tomorrow</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#cart-drawer" class="btn-cart">Add to Cart</a>
+                            <input type="checkbox" id="wish-2" class="wishlist-check">
+                            <label for="wish-2" title="Save to Wishlist" class="wishlist-btn"><i class="fa-regular fa-heart"></i></label>
+                            <a href="#modal-product-2" title="Customer Reviews" class="btn-review-icon"><i class="fa-regular fa-comment-dots"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCT 3: Samsung Galaxy Watch 6 -->
+                    <article class="product-card" data-category="electronics" data-deal="true">
+                        <div>
+                            <div class="product-img-box">
+                                <span class="deal-badge">Limited time deal</span>
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Samsung Galaxy Watch 6">
+                                <a href="#modal-product-3" class="hover-quick-btn"><i class="fa-regular fa-eye"></i> Quick View &amp; Reviews</a>
+                            </div>
+                            <span class="product-brand">Samsung &bull; Electronics</span>
+                            <a href="#modal-product-3" class="product-title">Samsung Galaxy Watch 6 Classic LTE (43mm, Black, Rotating Bezel)</a>
+                            <div class="rating-row">
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                                <span class="rating-score">4.5</span>
+                                <a href="#modal-product-3" class="review-count">(1,540 reviews)</a>
+                            </div>
+                            <div class="price-row">
+                                <span class="discount-tag">-42%</span>
+                                <span class="current-price"><sup>₹</sup>21,499</span>
+                            </div>
+                            <p class="mrp-text">M.R.P.: <span>₹36,999</span></p>
+                            <p class="prime-row"><span class="prime-badge">✓prime</span> FREE Tomorrow</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#cart-drawer" class="btn-cart">Add to Cart</a>
+                            <input type="checkbox" id="wish-3" class="wishlist-check">
+                            <label for="wish-3" title="Save to Wishlist" class="wishlist-btn"><i class="fa-regular fa-heart"></i></label>
+                            <a href="#modal-product-3" title="Customer Reviews" class="btn-review-icon"><i class="fa-regular fa-comment-dots"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCT 4: Nike Air Zoom Pegasus -->
+                    <article class="product-card" data-category="fashion" data-deal="true">
+                        <div>
+                            <div class="product-img-box">
+                                <span class="deal-badge">Limited time deal</span>
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Nike Running Sneakers">
+                                <a href="#modal-product-4" class="hover-quick-btn"><i class="fa-regular fa-eye"></i> Quick View &amp; Reviews</a>
+                            </div>
+                            <span class="product-brand">Nike &bull; Fashion</span>
+                            <a href="#modal-product-4" class="product-title">Nike Air Zoom Pegasus Men's Lightweight Breathable Mesh Running Sneakers</a>
+                            <div class="rating-row">
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span>
+                                <span class="rating-score">4.3</span>
+                                <a href="#modal-product-4" class="review-count">(6,120 reviews)</a>
+                            </div>
+                            <div class="price-row">
+                                <span class="discount-tag">-46%</span>
+                                <span class="current-price"><sup>₹</sup>1,899</span>
+                            </div>
+                            <p class="mrp-text">M.R.P.: <span>₹3,499</span></p>
+                            <p class="prime-row"><span class="prime-badge">✓prime</span> FREE Tomorrow</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#cart-drawer" class="btn-cart">Add to Cart</a>
+                            <input type="checkbox" id="wish-4" class="wishlist-check">
+                            <label for="wish-4" title="Save to Wishlist" class="wishlist-btn"><i class="fa-regular fa-heart"></i></label>
+                            <a href="#modal-product-4" title="Customer Reviews" class="btn-review-icon"><i class="fa-regular fa-comment-dots"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCT 5: Arctic Fox Backpack -->
+                    <article class="product-card" data-category="fashion" data-deal="false">
+                        <div>
+                            <div class="product-img-box">
+                                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="Arctic Fox Laptop Backpack">
+                                <a href="#modal-product-5" class="hover-quick-btn"><i class="fa-regular fa-eye"></i> Quick View &amp; Reviews</a>
+                            </div>
+                            <span class="product-brand">Arctic Fox &bull; Fashion</span>
+                            <a href="#modal-product-5" class="product-title">Arctic Fox Waterproof Anti-Theft 15.6 Inch Laptop Backpack with USB Port</a>
+                            <div class="rating-row">
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                                <span class="rating-score">4.4</span>
+                                <a href="#modal-product-5" class="review-count">(8,930 reviews)</a>
+                            </div>
+                            <div class="price-row">
+                                <span class="discount-tag">-50%</span>
+                                <span class="current-price"><sup>₹</sup>1,299</span>
+                            </div>
+                            <p class="mrp-text">M.R.P.: <span>₹2,599</span></p>
+                            <p class="prime-row"><span class="prime-badge">✓prime</span> FREE Tomorrow</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#cart-drawer" class="btn-cart">Add to Cart</a>
+                            <input type="checkbox" id="wish-5" class="wishlist-check">
+                            <label for="wish-5" title="Save to Wishlist" class="wishlist-btn"><i class="fa-regular fa-heart"></i></label>
+                            <a href="#modal-product-5" title="Customer Reviews" class="btn-review-icon"><i class="fa-regular fa-comment-dots"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCT 6: De'Longhi Coffee Maker -->
+                    <article class="product-card" data-category="home" data-deal="true">
+                        <div>
+                            <div class="product-img-box">
+                                <span class="deal-badge">Limited time deal</span>
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzFCW70gMt0LagB-Ezz5Ue8LQflJ4BYo3Ouj8BYGjz6g&s=10" alt="Espresso Coffee Maker">
+                                <a href="#modal-product-6" class="hover-quick-btn"><i class="fa-regular fa-eye"></i> Quick View &amp; Reviews</a>
+                            </div>
+                            <span class="product-brand">De'Longhi &bull; Home</span>
+                            <a href="#modal-product-6" class="product-title">De'Longhi Espresso &amp; Cappuccino Programmable Coffee Maker with Milk Frother</a>
+                            <div class="rating-row">
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                                <span class="rating-score">4.6</span>
+                                <a href="#modal-product-6" class="review-count">(1,875 reviews)</a>
+                            </div>
+                            <div class="price-row">
+                                <span class="discount-tag">-35%</span>
+                                <span class="current-price"><sup>₹</sup>8,499</span>
+                            </div>
+                            <p class="mrp-text">M.R.P.: <span>₹12,999</span></p>
+                            <p class="prime-row"><span class="prime-badge">✓prime</span> FREE Tomorrow</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#cart-drawer" class="btn-cart">Add to Cart</a>
+                            <input type="checkbox" id="wish-6" class="wishlist-check">
+                            <label for="wish-6" title="Save to Wishlist" class="wishlist-btn"><i class="fa-regular fa-heart"></i></label>
+                            <a href="#modal-product-6" title="Customer Reviews" class="btn-review-icon"><i class="fa-regular fa-comment-dots"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCT 7: Atomic Habits Book -->
+                    <article class="product-card" data-category="books" data-deal="true">
+                        <div>
+                            <div class="product-img-box">
+                                <span class="deal-badge">Bestseller</span>
+                                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80" alt="Atomic Habits Book">
+                                <a href="#modal-product-7" class="hover-quick-btn"><i class="fa-regular fa-eye"></i> Quick View &amp; Reviews</a>
+                            </div>
+                            <span class="product-brand">Random House &bull; Books</span>
+                            <a href="#modal-product-7" class="product-title">Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones</a>
+                            <div class="rating-row">
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                <span class="rating-score">4.9</span>
+                                <a href="#modal-product-7" class="review-count">(54,200 reviews)</a>
+                            </div>
+                            <div class="price-row">
+                                <span class="discount-tag">-38%</span>
+                                <span class="current-price"><sup>₹</sup>499</span>
+                            </div>
+                            <p class="mrp-text">M.R.P.: <span>₹799</span></p>
+                            <p class="prime-row"><span class="prime-badge">✓prime</span> FREE Tomorrow</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#cart-drawer" class="btn-cart">Add to Cart</a>
+                            <input type="checkbox" id="wish-7" class="wishlist-check">
+                            <label for="wish-7" title="Save to Wishlist" class="wishlist-btn"><i class="fa-regular fa-heart"></i></label>
+                            <a href="#modal-product-7" title="Customer Reviews" class="btn-review-icon"><i class="fa-regular fa-comment-dots"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCT 8: JBL Flip 6 Speaker -->
+                    <article class="product-card" data-category="electronics" data-deal="true">
+                        <div>
+                            <div class="product-img-box">
+                                <span class="deal-badge">Limited time deal</span>
+                                <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80" alt="JBL Flip 6 Speaker">
+                                <a href="#modal-product-8" class="hover-quick-btn"><i class="fa-regular fa-eye"></i> Quick View &amp; Reviews</a>
+                            </div>
+                            <span class="product-brand">JBL &bull; Electronics</span>
+                            <a href="#modal-product-8" class="product-title">JBL Flip 6 Wireless Portable Bluetooth Speaker with Deep Bass (IP67 Waterproof)</a>
+                            <div class="rating-row">
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                                <span class="rating-score">4.7</span>
+                                <a href="#modal-product-8" class="review-count">(7,640 reviews)</a>
+                            </div>
+                            <div class="price-row">
+                                <span class="discount-tag">-32%</span>
+                                <span class="current-price"><sup>₹</sup>9,499</span>
+                            </div>
+                            <p class="mrp-text">M.R.P.: <span>₹13,999</span></p>
+                            <p class="prime-row"><span class="prime-badge">✓prime</span> FREE Tomorrow</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#cart-drawer" class="btn-cart">Add to Cart</a>
+                            <input type="checkbox" id="wish-8" class="wishlist-check">
+                            <label for="wish-8" title="Save to Wishlist" class="wishlist-btn"><i class="fa-regular fa-heart"></i></label>
+                            <a href="#modal-product-8" title="Customer Reviews" class="btn-review-icon"><i class="fa-regular fa-comment-dots"></i></a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             VERIFIED CUSTOMER REVIEWS & RATINGS HIGHLIGHT SECTION
+             ================================================================== -->
+        <section id="reviews-section" class="reviews-section">
+            <div class="reviews-panel">
+                <div class="reviews-header">
+                    <div>
+                        <h2>Top Customer Reviews &amp; Verified Purchases</h2>
+                        <p class="section-subtitle">Real feedback from verified Amazon.in shoppers across India</p>
+                    </div>
+                    <div class="rating-row no-margin">
+                        <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                        <span class="rating-score">4.7 out of 5</span>
+                        <span class="global-ratings-count">(87,500+ global ratings)</span>
+                    </div>
+                </div>
+
+                <div class="reviews-grid">
+                    <a href="#modal-product-1" class="review-card">
+                        <div class="review-product-mini">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=120&q=80" alt="Sony WH-1000XM5">
+                            <div>
+                                <strong class="review-item-title">Sony WH-1000XM5 Headphones</strong>
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                <span class="verified-badge">Verified Purchase</span>
+                            </div>
+                        </div>
+                        <p class="review-headline">"Unmatched noise cancellation &amp; comfort!"</p>
+                        <p class="review-text">Used these on a 6-hour flight and daily office commute. Battery easily lasts 28+ hours and call clarity is super crisp.</p>
+                        <p class="review-author">Reviewed by Aarav Sharma &bull; Bengaluru</p>
+                    </a>
+
+                    <a href="#modal-product-6" class="review-card">
+                        <div class="review-product-mini">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzFCW70gMt0LagB-Ezz5Ue8LQflJ4BYo3Ouj8BYGjz6g&s=10" alt="De'Longhi Coffee Maker">
+                            <div>
+                                <strong class="review-item-title">De'Longhi Espresso Coffee Maker</strong>
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                <span class="verified-badge">Verified Purchase</span>
+                            </div>
+                        </div>
+                        <p class="review-headline">"Cafe-style crema right in my kitchen"</p>
+                        <p class="review-text">Heats up in under 45 seconds and the steam wand froths milk effortlessly for morning cappuccinos. Totally worth it.</p>
+                        <p class="review-author">Reviewed by Priya Nair &bull; Mumbai</p>
+                    </a>
+
+                    <a href="#modal-product-7" class="review-card">
+                        <div class="review-product-mini">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=120&q=80" alt="Atomic Habits">
+                            <div>
+                                <strong class="review-item-title">Atomic Habits by James Clear</strong>
+                                <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                <span class="verified-badge">Verified Purchase</span>
+                            </div>
+                        </div>
+                        <p class="review-headline">"Life-changing practical frameworks"</p>
+                        <p class="review-text">Original print quality with crisp pages. Every chapter gives actionable 1% improvement habits you can apply immediately.</p>
+                        <p class="review-author">Reviewed by Rohan Verma &bull; Bhopal</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         PURE CSS :TARGET PRODUCT QUICK-VIEW & CUSTOMER REVIEWS MODALS
+         ====================================================================== -->
+    <!-- Modal 1: Sony Headphones -->
+    <div id="modal-product-1" class="css-modal">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <span>Product Details &amp; Verified Customer Reviews</span>
+                <a href="#products-section" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-grid">
+                    <div class="modal-img">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Sony WH-1000XM5">
+                    </div>
+                    <div>
+                        <span class="product-brand">Visit the Sony Store</span>
+                        <h3 class="modal-title">Sony WH-1000XM5 Wireless Noise Cancelling Headphones</h3>
+                        <div class="rating-row">
+                            <span class="rating-score">4.8</span>
+                            <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                            <span class="review-count">4,320 global ratings</span>
+                        </div>
+                        <div class="price-row price-row-spaced">
+                            <span class="discount-tag">-29%</span>
+                            <span class="current-price modal-price"><sup>₹</sup>24,990</span>
+                        </div>
+                        <p class="mrp-text">M.R.P.: <span>₹34,990</span> &bull; Inclusive of all taxes</p>
+                        <ul class="modal-highlights">
+                            <li>Industry-leading Active Noise Cancellation with 8 microphones</li>
+                            <li>Up to 30-hour battery life with quick charging (3 mins = 3 hrs)</li>
+                            <li>Multipoint connection switches seamlessly between laptop and phone</li>
+                        </ul>
+                        <a href="#cart-drawer" class="btn-cart modal-add-btn">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="rating-breakdown">
+                    <div>
+                        <h4 class="breakdown-heading">Customer Ratings</h4>
+                        <div class="bar-row"><span>5 star</span><div class="bar-track"><div class="bar-fill w-82"></div></div><span>82%</span></div>
+                        <div class="bar-row"><span>4 star</span><div class="bar-track"><div class="bar-fill w-13"></div></div><span>13%</span></div>
+                        <div class="bar-row"><span>3 star</span><div class="bar-track"><div class="bar-fill w-3"></div></div><span>3%</span></div>
+                        <div class="bar-row"><span>2 star</span><div class="bar-track"><div class="bar-fill w-1"></div></div><span>1%</span></div>
+                        <div class="bar-row"><span>1 star</span><div class="bar-track"><div class="bar-fill w-1"></div></div><span>1%</span></div>
+                    </div>
+                    <div>
+                        <h4 class="breakdown-heading">Top Reviews from India</h4>
+                        <div class="modal-review-entry">
+                            <strong class="reviewer-name">Aarav Sharma</strong> <span class="verified-badge">Verified Purchase</span>
+                            <p class="review-headline">Best ANC headphones on the market</p>
+                            <p class="review-text">Blocks out flight engine noise and office chatter completely. Super lightweight on the ears.</p>
+                        </div>
+                        <div>
+                            <strong class="reviewer-name">Sneha Kulkarni</strong> <span class="verified-badge">Verified Purchase</span>
+                            <p class="review-headline">Crystal clear calls &amp; rich bass</p>
+                            <p class="review-text">Worth every rupee during the festival sale. Multipoint pairing works smoothly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pure CSS Interactive Write-a-Review Box -->
+                <div class="review-form-box">
+                    <h4 class="form-heading">Write a Customer Review</h4>
+                    <div class="star-select-row">
+                        <span class="star-pill"><i class="fa-solid fa-star star-gold"></i> 5 Stars</span>
+                        <span class="star-pill"><i class="fa-solid fa-star star-gold"></i> 4 Stars</span>
+                        <span class="star-pill"><i class="fa-solid fa-star star-gold"></i> 3 Stars</span>
+                    </div>
+                    <input type="text" placeholder="Headline or summary of your review" class="review-input">
+                    <textarea rows="2" placeholder="Share what you liked about sound quality, comfort, or build..." class="review-input"></textarea>
+                    <label for="toggle-review-submitted" class="review-submit-btn">Submit Review</label>
+
+                    <div class="review-toast">
+                        <i class="fa-solid fa-circle-check"></i> Thank you! Your customer review has been recorded for moderation.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: MacBook Air M2 -->
+    <div id="modal-product-2" class="css-modal">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <span>Product Details &amp; Verified Customer Reviews</span>
+                <a href="#products-section" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-grid">
+                    <div class="modal-img"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80" alt="MacBook Air M2"></div>
+                    <div>
+                        <span class="product-brand">Visit the Apple Store</span>
+                        <h3 class="modal-title">Apple MacBook Air M2 Chip (13.6-inch, 8GB RAM, 256GB SSD)</h3>
+                        <div class="rating-row"><span class="rating-score">4.9</span><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-count">2,890 global ratings</span></div>
+                        <div class="price-row price-row-spaced"><span class="discount-tag">-10%</span><span class="current-price modal-price"><sup>₹</sup>89,900</span></div>
+                        <ul class="modal-highlights">
+                            <li>Strikingly thin 11.3 mm aluminum unibody weighing just 1.24 kg</li>
+                            <li>13.6-inch Liquid Retina display with 500 nits brightness</li>
+                            <li>Up to 18 hours of battery life with silent fanless M2 performance</li>
+                        </ul>
+                        <a href="#cart-drawer" class="btn-cart modal-add-btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Samsung Galaxy Watch 6 -->
+    <div id="modal-product-3" class="css-modal">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <span>Product Details &amp; Verified Customer Reviews</span>
+                <a href="#products-section" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-grid">
+                    <div class="modal-img"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Galaxy Watch 6"></div>
+                    <div>
+                        <span class="product-brand">Visit the Samsung Store</span>
+                        <h3 class="modal-title">Samsung Galaxy Watch 6 Classic LTE (43mm, Black)</h3>
+                        <div class="rating-row"><span class="rating-score">4.5</span><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span><span class="review-count">1,540 global ratings</span></div>
+                        <div class="price-row price-row-spaced"><span class="discount-tag">-42%</span><span class="current-price modal-price"><sup>₹</sup>21,499</span></div>
+                        <ul class="modal-highlights">
+                            <li>Iconic tactile stainless-steel rotating bezel with Sapphire Crystal glass</li>
+                            <li>Advanced sleep coaching, heart rate zones, and Body Composition sensor</li>
+                            <li>IP68 water resistance and contactless tap-to-pay support</li>
+                        </ul>
+                        <a href="#cart-drawer" class="btn-cart modal-add-btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Nike Running Sneakers -->
+    <div id="modal-product-4" class="css-modal">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <span>Product Details &amp; Verified Customer Reviews</span>
+                <a href="#products-section" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-grid">
+                    <div class="modal-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Nike Sneakers"></div>
+                    <div>
+                        <span class="product-brand">Visit the Nike Store</span>
+                        <h3 class="modal-title">Nike Air Zoom Pegasus Men's Lightweight Running Sneakers</h3>
+                        <div class="rating-row"><span class="rating-score">4.3</span><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span><span class="review-count">6,120 global ratings</span></div>
+                        <div class="price-row price-row-spaced"><span class="discount-tag">-46%</span><span class="current-price modal-price"><sup>₹</sup>1,899</span></div>
+                        <ul class="modal-highlights">
+                            <li>Engineered breathable mesh upper keeps feet cool during long runs</li>
+                            <li>Responsive foam midsole cushions every stride with high energy return</li>
+                            <li>High-abrasion rubber waffle outsole for superior road grip</li>
+                        </ul>
+                        <a href="#cart-drawer" class="btn-cart modal-add-btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Arctic Fox Backpack -->
+    <div id="modal-product-5" class="css-modal">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <span>Product Details &amp; Verified Customer Reviews</span>
+                <a href="#products-section" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-grid">
+                    <div class="modal-img"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="Arctic Fox Backpack"></div>
+                    <div>
+                        <span class="product-brand">Visit the Arctic Fox Store</span>
+                        <h3 class="modal-title">Arctic Fox Waterproof Anti-Theft 15.6 Inch Laptop Backpack</h3>
+                        <div class="rating-row"><span class="rating-score">4.4</span><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span><span class="review-count">8,930 global ratings</span></div>
+                        <div class="price-row price-row-spaced"><span class="discount-tag">-50%</span><span class="current-price modal-price"><sup>₹</sup>1,299</span></div>
+                        <ul class="modal-highlights">
+                            <li>Water-repellent ballistic nylon fabric with hidden anti-theft pocket</li>
+                            <li>Dedicated padded compartment fits laptops up to 15.6 inches</li>
+                            <li>Built-in external USB charging port and airflow back padding</li>
+                        </ul>
+                        <a href="#cart-drawer" class="btn-cart modal-add-btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: De'Longhi Coffee Maker -->
+    <div id="modal-product-6" class="css-modal">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <span>Product Details &amp; Verified Customer Reviews</span>
+                <a href="#products-section" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-grid">
+                    <div class="modal-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzFCW70gMt0LagB-Ezz5Ue8LQflJ4BYo3Ouj8BYGjz6g&s=10" alt="De'Longhi Coffee Maker"></div>
+                    <div>
+                        <span class="product-brand">Visit the De'Longhi Store</span>
+                        <h3 class="modal-title">De'Longhi Espresso &amp; Cappuccino Programmable Coffee Maker</h3>
+                        <div class="rating-row"><span class="rating-score">4.6</span><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span><span class="review-count">1,875 global ratings</span></div>
+                        <div class="price-row price-row-spaced"><span class="discount-tag">-35%</span><span class="current-price modal-price"><sup>₹</sup>8,499</span></div>
+                        <ul class="modal-highlights">
+                            <li>15-bar professional pressure pump extracts rich, aromatic espresso crema</li>
+                            <li>360-degree stainless steel swivel steam wand for silky cappuccino foam</li>
+                            <li>Removable 1.2L transparent water tank and easy-clean drip tray</li>
+                        </ul>
+                        <a href="#cart-drawer" class="btn-cart modal-add-btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Atomic Habits -->
+    <div id="modal-product-7" class="css-modal">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <span>Product Details &amp; Verified Customer Reviews</span>
+                <a href="#products-section" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-grid">
+                    <div class="modal-img"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80" alt="Atomic Habits"></div>
+                    <div>
+                        <span class="product-brand">Random House Business Books</span>
+                        <h3 class="modal-title">Atomic Habits: An Easy &amp; Proven Way to Build Good Habits</h3>
+                        <div class="rating-row"><span class="rating-score">4.9</span><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span><span class="review-count">54,200 global ratings</span></div>
+                        <div class="price-row price-row-spaced"><span class="discount-tag">-38%</span><span class="current-price modal-price"><sup>₹</sup>499</span></div>
+                        <ul class="modal-highlights">
+                            <li>#1 New York Times Bestseller with over 15 million copies sold</li>
+                            <li>Actionable 4-Law framework: Make it Obvious, Attractive, Easy &amp; Satisfying</li>
+                            <li>Premium paperback edition with crisp typography and diagrams</li>
+                        </ul>
+                        <a href="#cart-drawer" class="btn-cart modal-add-btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: JBL Flip 6 -->
+    <div id="modal-product-8" class="css-modal">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <span>Product Details &amp; Verified Customer Reviews</span>
+                <a href="#products-section" class="modal-close"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-grid">
+                    <div class="modal-img"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80" alt="JBL Flip 6"></div>
+                    <div>
+                        <span class="product-brand">Visit the JBL Store</span>
+                        <h3 class="modal-title">JBL Flip 6 Wireless Portable Bluetooth Speaker (IP67 Waterproof)</h3>
+                        <div class="rating-row"><span class="rating-score">4.7</span><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span><span class="review-count">7,640 global ratings</span></div>
+                        <div class="price-row price-row-spaced"><span class="discount-tag">-32%</span><span class="current-price modal-price"><sup>₹</sup>9,499</span></div>
+                        <ul class="modal-highlights">
+                            <li>2-way speaker system with racetrack woofer and separate tweeter</li>
+                            <li>IP67 waterproof and dustproof rating for pool parties and outdoor treks</li>
+                            <li>12 hours of playtime and PartyBoost stereo pairing</li>
+                        </ul>
+                        <a href="#cart-drawer" class="btn-cart modal-add-btn">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         PURE CSS :TARGET SLIDE-OVER SHOPPING CART DRAWER
+         ====================================================================== -->
+    <div id="cart-drawer" class="cart-drawer-overlay">
+        <aside class="cart-panel">
+            <div class="cart-header">
+                <div class="cart-header-title">
+                    <i class="fa-solid fa-cart-shopping cart-header-icon"></i>
+                    <h2>Shopping Cart (3 Items)</h2>
+                </div>
+                <a href="#products-section" class="cart-close-link"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+
+            <div class="cart-prime-banner">
+                <i class="fa-solid fa-circle-check cart-prime-icon"></i>
+                <span>Your order qualifies for <strong>FREE Prime Delivery</strong>.</span>
+            </div>
+
+            <div class="cart-items">
+                <div class="cart-item">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80" alt="Sony Headphones">
+                    <div>
+                        <strong class="cart-item-title">Sony WH-1000XM5 Wireless Headphones</strong>
+                        <span class="cart-item-price">₹24,990</span>
+                        <span class="cart-item-stock">In stock &bull; Qty: 1</span>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=200&q=80" alt="Nike Sneakers">
+                    <div>
+                        <strong class="cart-item-title">Nike Air Zoom Pegasus Running Sneakers</strong>
+                        <span class="cart-item-price">₹1,899</span>
+                        <span class="cart-item-stock">In stock &bull; Qty: 1</span>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=200&q=80" alt="Atomic Habits">
+                    <div>
+                        <strong class="cart-item-title">Atomic Habits by James Clear (Paperback)</strong>
+                        <span class="cart-item-price">₹499</span>
+                        <span class="cart-item-stock">In stock &bull; Qty: 1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="order-confirmation-banner">
+                    <i class="fa-solid fa-bag-shopping"></i> Order summary confirmed! Ready for express Prime checkout.
+                </div>
+                <div class="cart-subtotal-row">
+                    <span class="cart-subtotal-label">Subtotal (3 items):</span>
+                    <strong class="cart-subtotal-value">₹27,388</strong>
+                </div>
+                <label for="toggle-order-placed" class="btn-cart cart-buy-btn">Proceed to Buy</label>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ======================================================================
+         FOOTER SECTION
+         ====================================================================== -->
+    <footer id="footer-section" class="site-footer">
+        <a href="#top" class="back-to-top">Back to top</a>
+
+        <div class="footer-links">
+            <div class="footer-col">
+                <h3>Get to Know Us</h3>
+                <ul>
+                    <li><a href="#top">About Amazon</a></li>
+                    <li><a href="#top">Careers</a></li>
+                    <li><a href="#top">Press Releases</a></li>
+                    <li><a href="#top">Amazon Science</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="#top">Facebook</a></li>
+                    <li><a href="#top">Twitter</a></li>
+                    <li><a href="#top">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Make Money with Us</h3>
+                <ul>
+                    <li><a href="#top">Sell on Amazon</a></li>
+                    <li><a href="#top">Protect and Build Your Brand</a></li>
+                    <li><a href="#top">Amazon Global Selling</a></li>
+                    <li><a href="#top">Advertise Your Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Let Us Help You</h3>
+                <ul>
+                    <li><a href="#top">Your Account</a></li>
+                    <li><a href="#top">Returns Centre</a></li>
+                    <li><a href="#top">100% Purchase Protection</a></li>
+                    <li><a href="#top">Help</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="brand-logo footer-brand">
+                amazon<span>.in</span>
+            </div>
+            <p>Amazon-Inspired E-Commerce Website Clone &bull; Built purely with HTML5 &amp; CSS3</p>
+        </div>
+    </footer>
+
+</body>
+</html>          
